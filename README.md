@@ -23,7 +23,7 @@ GTAS binds every data payload to a SHA256-hashed domain namespace (`payload:doma
 You can run `demo.py` directly in your browser using the **Open in GitHub Codespaces** badge above, or execute it directly in memory without saving any files locally:
 
 ```bash
-curl -sSL [https://raw.githubusercontent.com/GTAS-Protocol/GTAS/main/demo.py](https://raw.githubusercontent.com/GTAS-Protocol/GTAS/main/demo.py) | python3
+curl -sSL https://raw.githubusercontent.com/GTAS-Protocol/GTAS/main/demo.py | python3
 ```
 
 ### Source (`demo.py`)
