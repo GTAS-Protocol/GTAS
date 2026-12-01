@@ -86,6 +86,22 @@ GTAS decouples informational trust from raw account volume, corporate authority,
 
 ---
 
+## Architecture Overview: Two-Tier Model
+
+* **Tier 1 — Local Boundary & Routing Sanity Check (`demo.py`):** Zero-dependency deterministic checks (such as `payload:domain` binding) at execution or actuator boundaries to catch domain mismatches, misrouted context, or missing boundary checks before side effects run.
+* **Tier 2 — Multi-Party Authenticated Attestation & Provenance:** An extension layer for cross-boundary or multi-party exchange using cryptographic authenticity (such as post-quantum signatures/key exchange), wider hash digests where appropriate, provenance/lineage metadata, and explicit quarantine/dissent handling.
+
+## What GTAS Solves vs. Blind Spots
+
+| Dimension | What GTAS Helps With | Blind Spots & Limits |
+| :--- | :--- | :--- |
+| **Context & Routing Boundaries** | Catches unsealed or mismatched `payload:domain` transitions at deterministic gates before tool/actuator execution. | Does not stop an LLM from reading or obeying prompt injections inside a shared prompt window if the model is not isolated by policy/architecture. |
+| **Authenticity & Quantum Risk** | Tier 2 authenticates origin/integrity across boundaries using PQC/wider digests and cryptographic agility rather than relying on fragile assumptions. | A valid signature proves provenance/integrity of a payload, not that its semantic content is truthful or safe. |
+| **Network & Key Lifecycle** | Separates stateless/pre-auth filtering and explicit key rotation/replay bounds from local checks. | Unauthenticated port/slot/space reservations do not stop spoofing and can create DoS/lockout vectors even with a TTL; key revocation and edge handoffs remain hard problems. |
+| **Truth, Poisoning & Circular Loops** | Tracks provenance lineage, preserves minority/dissent flags for quarantine, and protects sensitive retention boundaries. | Cannot manufacture ground truth from thin air if upstream sources are poisoned, nor eliminate ongoing attacker-defender adaptation ("Zeno's gap"). |
+
+---
+
 ### Section 1: Immutable Layer-0 Axiomatic Kernel
 
 The Layer-0 Kernel constitutes the unalterable mathematical laws of the protocol. It is non-voteable, immutable, and contains no administrative backdoor or master key override.
